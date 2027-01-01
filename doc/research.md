@@ -749,6 +749,14 @@ BLEA for FSI は以下の構成でサイバーレジリエンスを実現して�
 | **S3 Access Point** | S3 API での分析サービス統合 | ✅ `CfnS3AccessPointAttachment` | データ分析・AI |
 | **マルチプロトコル** | NFS + SMB + iSCSI + S3 同時アクセス | ✅ Volume 設定 | レガシーモダナイゼーション |
 
+> **2026-11-23 以降の追記（2027-01-01 に AWS のドキュメントで確認）**
+>
+> 上の表の SnapMirror と FlexClone の行にある管理方法は、この表の作成日（2026-06-02）の状態です。2026-11-23 の AWS の告知で、スナップショット、クローン、SnapMirror が Amazon FSx のコンソール、API、CloudFormation から管理できるようになりました。CloudFormation のリソースには、`AWS::FSx::ClusterPeer`、`AWS::FSx::StorageVirtualMachinePeer`、`AWS::FSx::SnapmirrorPolicy`、`AWS::FSx::SnapmirrorRelationship`、`AWS::FSx::SnapshotPolicy` があります。クローンは、`AWS::FSx::Volume` の `OntapConfiguration` にある `CloneConfiguration`（`ParentVolumeId` は必須、`SnapshotId` は任意）で指定します。
+>
+> 窓口ごとの比較は、[Amazon FSx のコンソールで作ったクローンに S3 Access Points を付ける手順のノート](https://github.com/Yoshiki0705/FSx-for-ONTAP-Adoption-Playbook/blob/main/docs/ja/domains/data-utilization/notes/a-console-clone-attaches-s3-access-points-in-minutes.md)にあります。別のリポジトリの 1 回の観測では、ONTAP 側で作ったクローンが Amazon FSx の API に現れるまでに 1,177 秒かかりました（再現は未確認）。
+>
+> このリポジトリでは、これらの CloudFormation のリソースを使った構成を試していません。理由は、このレポートが調査であり、実装は別の作業であることです。
+
 #### Tamperproof Snapshot (TPS) の詳細
 
 Tamperproof Snapshot は ONTAP の Snapshot Locking 機能であり、以下の特徴を持つ：
@@ -777,6 +785,18 @@ FlexCache は ONTAP の分散キャッシュ機能であり、以下のユース
 | ARP/AI 有効化 | ONTAP REST API via Lambda Custom Resource | ランサムウェア対策で必要 |
 | FlexClone 作成 | ONTAP REST API via Lambda Custom Resource | Dev/Test ユースケースで必要 |
 | SVM Peering | ONTAP REST API | DR ユースケースで必要 |
+
+> **2026-11-23 以降の追記（2027-01-01 に AWS のドキュメントで確認）**
+>
+> 上の表の「SnapMirror 設定」「FlexClone 作成」「SVM Peering」の 3 行は、この表の作成日（2026-06-02）の状態です。2026-11-23 以降は、次のようにテンプレートから扱えます。
+>
+> - クローンは、`AWS::FSx::Volume` の `OntapConfiguration` にある `CloneConfiguration` で指定します。
+> - SnapMirror は、`AWS::FSx::SnapmirrorRelationship` と `AWS::FSx::SnapmirrorPolicy` で定義します。
+> - SVM ピアリングは、`AWS::FSx::ClusterPeer` と `AWS::FSx::StorageVirtualMachinePeer` で定義します。
+>
+> 「ARP/AI 有効化」の行は、この追記の対象ではありません。管理方法は ONTAP REST API のままです。
+>
+> このリポジトリでは、これらのリソースを使った構成を試していません。理由は、このレポートが調査であり、実装は別の作業であることです。
 
 ---
 
@@ -1006,7 +1026,7 @@ AWS 公式チュートリアル「[Process files serverlessly using Lambda](http
 
 #### 参考リンク
 
-- [Expedite VMware migration to EC2 and FSx for ONTAP using BlueXP migration advisor](https://aws.amazon.com/blogs/storage/expedite-vmware-migration-to-amazon-ec2-and-amazon-fsx-for-netapp-ontap-using-bluexp-workload-factory-for-aws-migration-advisor/)
+- [AWS Storage Blog: expedite VMware migration to EC2 and FSx for ONTAP with a migration advisor](https://aws.amazon.com/blogs/storage/expedite-vmware-migration-to-amazon-ec2-and-amazon-fsx-for-netapp-ontap-using-bluexp-workload-factory-for-aws-migration-advisor/)
 - [Seamless migration from VMware to FSx for ONTAP and EC2](https://aws.amazon.com/blogs/storage/seamless-migration-from-any-vmware-environment-to-amazon-fsx-for-netapp-ontap-and-amazon-ec2/)
 - [Decoupling compute and data layers with AWS MGN + DataSync + FSx](https://aws.amazon.com/blogs/migration-and-modernization/decoupling-the-compute-and-data-layers-with-aws-mgn-aws-datasync-and-amazon-fsx/)
 - [Process files serverlessly using Lambda + S3 AP](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/tutorial-process-files-with-lambda.html)
