@@ -1026,7 +1026,7 @@ AWS 公式チュートリアル「[Process files serverlessly using Lambda](http
 
 #### 参考リンク
 
-- [Expedite VMware migration to EC2 and FSx for ONTAP using BlueXP migration advisor](https://aws.amazon.com/blogs/storage/expedite-vmware-migration-to-amazon-ec2-and-amazon-fsx-for-netapp-ontap-using-bluexp-workload-factory-for-aws-migration-advisor/)
+- [AWS Storage Blog: expedite VMware migration to EC2 and FSx for ONTAP with a migration advisor](https://aws.amazon.com/blogs/storage/expedite-vmware-migration-to-amazon-ec2-and-amazon-fsx-for-netapp-ontap-using-bluexp-workload-factory-for-aws-migration-advisor/)
 - [Seamless migration from VMware to FSx for ONTAP and EC2](https://aws.amazon.com/blogs/storage/seamless-migration-from-any-vmware-environment-to-amazon-fsx-for-netapp-ontap-and-amazon-ec2/)
 - [Decoupling compute and data layers with AWS MGN + DataSync + FSx](https://aws.amazon.com/blogs/migration-and-modernization/decoupling-the-compute-and-data-layers-with-aws-mgn-aws-datasync-and-amazon-fsx/)
 - [Process files serverlessly using Lambda + S3 AP](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/tutorial-process-files-with-lambda.html)
