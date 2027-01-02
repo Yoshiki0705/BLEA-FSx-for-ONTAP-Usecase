@@ -57,6 +57,7 @@ ONTAP のネイティブ機能で、ファイルシステムの異常なアク�
 - **学習期間**: 30日間（正常なアクセスパターンを学習）
 - **検知後**: 自動 Snapshot 作成 + 管理者通知
 - **検知の通知**: 検知時の EMS イベントは `callhome.arw.activity.seen` です。EMS の通知はファイルシステムの優先サブネットの外へ直接は出ないため、同じサブネットにメールのリレーか HTTP プロキシを置きます（[検知のイベント](https://github.com/Yoshiki0705/FSx-for-ONTAP-Adoption-Playbook/blob/main/docs/ja/domains/data-protection/notes/arp-detection-is-notified-by-callhome-arw-activity-seen.md)、[通知の到達範囲と構成図](https://github.com/Yoshiki0705/FSx-for-ONTAP-Adoption-Playbook/blob/main/docs/ja/domains/observability/notes/ems-notifications-stay-in-the-preferred-subnet.md)。どちらも FSx-for-ONTAP-Adoption-Playbook の実測）
+- **優先サブネットに受け手を置けない場合**: EMS を ONTAP REST API で読みに行く AWS Lambda で、検知を通知できます。Multi-AZ のフェイルオーバーをまたいでも、止めていた間の検知は再開後に通知されました。読み取りに使うのは fsxadmin です（[EMS を読みに行く Lambda による ARP/AI の検知の通知](https://github.com/Yoshiki0705/FSx-for-ONTAP-Adoption-Playbook/blob/main/docs/ja/domains/observability/notes/arp-detection-can-be-polled-from-any-subnet.md)。FSx-for-ONTAP-Adoption-Playbook の実測、日本語）
 - **ONTAP バージョン要件**: 9.13+
 
 ### レイヤー 2: 保護 — Tamperproof Snapshot (TPS)
